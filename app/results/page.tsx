@@ -1,8 +1,31 @@
+"use client";
+
 import Link from "next/link";
-
-
+import { useSearchParams } from "next/navigation";
 
 export default function ResultsPage() {
+  const searchParams = useSearchParams();
+
+  const score = Number(searchParams.get("score") || 0);
+  const total = Number(searchParams.get("total") || 30);
+  const questions = Number(searchParams.get("questions") || 3);
+
+  const percentage = Math.round((score / total) * 100);
+
+  let resultLabel = "Needs Practice";
+  let resultMessage = "You need to revise the concepts and try again.";
+
+  if (percentage >= 75) {
+    resultLabel = "Excellent";
+    resultMessage = "Great work! You answered most questions well.";
+  } else if (percentage >= 50) {
+    resultLabel = "Good";
+    resultMessage = "Nice attempt. You understood some concepts, but can improve.";
+  } else if (percentage >= 25) {
+    resultLabel = "Keep Practicing";
+    resultMessage = "You got a few points. Revise the chapter and try again.";
+  }
+
   return (
     <main className="min-h-screen bg-slate-50 px-6 py-10 text-slate-900">
       <section className="mx-auto max-w-3xl">
@@ -13,24 +36,28 @@ export default function ResultsPage() {
             Your Results
           </h1>
 
-          <p className="mt-4 text-slate-600">
-            Great job completing your viva practice session.
-          </p>
+          <p className="mt-4 text-slate-600">{resultMessage}</p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl bg-blue-50 p-5">
               <p className="text-sm text-slate-600">Overall Score</p>
-              <p className="mt-2 text-3xl font-bold text-blue-700">Good</p>
+              <p className="mt-2 text-3xl font-bold text-blue-700">
+                {score}/{total}
+              </p>
             </div>
 
             <div className="rounded-2xl bg-green-50 p-5">
-              <p className="text-sm text-slate-600">Questions</p>
-              <p className="mt-2 text-3xl font-bold text-green-700">3</p>
+              <p className="text-sm text-slate-600">Percentage</p>
+              <p className="mt-2 text-3xl font-bold text-green-700">
+                {percentage}%
+              </p>
             </div>
 
             <div className="rounded-2xl bg-purple-50 p-5">
-              <p className="text-sm text-slate-600">Status</p>
-              <p className="mt-2 text-3xl font-bold text-purple-700">Done</p>
+              <p className="text-sm text-slate-600">Result</p>
+              <p className="mt-2 text-3xl font-bold text-purple-700">
+                {resultLabel}
+              </p>
             </div>
           </div>
 
@@ -38,10 +65,10 @@ export default function ResultsPage() {
             <h2 className="text-lg font-semibold">Feedback Summary</h2>
 
             <ul className="mt-4 space-y-3 text-slate-700">
-              <li>✅ You completed all practice questions.</li>
-              <li>✅ You attempted answers instead of skipping.</li>
-              <li>💡 Next, we will add proper score tracking.</li>
-              <li>💡 Later, AI will generate real feedback.</li>
+              <li>✅ You attempted {questions} questions.</li>
+              <li>📊 Your score was {score} out of {total}.</li>
+              <li>💡 Revise the missing keywords shown after each answer.</li>
+              <li>🚀 Later, AI will generate more accurate feedback.</li>
             </ul>
           </div>
 
